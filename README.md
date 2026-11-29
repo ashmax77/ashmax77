@@ -14,7 +14,7 @@
 [![Email](https://img.shields.io/badge/Email-Say%20hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ashenimalsha7@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-ashmax77-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ashmax77)
 
-<sub><a href="#about">About</a> · <a href="#tech-stack">Stack</a> · <a href="#featured-work">Work</a> · <a href="#github-snapshot">Stats</a> · <a href="#get-in-touch">Contact</a></sub>
+<sub><a href="#about">About</a> · <a href="#tech-stack">Stack</a> · <a href="#github-snapshot">Stats</a> · <a href="#get-in-touch">Contact</a></sub>
 
 </div>
 
@@ -67,58 +67,17 @@ Third-year IT undergraduate at the **University of Moratuwa**. I build full-stac
 
 <br />
 
-## Featured work
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/ashmax77/Aureli">Aureli</a></h3>
-      <p>Personal finance and wealth-management app. The Flutter client works with a Spring Boot API and PostgreSQL; features include budgets, savings, transactions, scheduled bills, debt tracking, analytics and an offline transaction queue.</p>
-      <sub><code>Flutter</code> · <code>Spring Boot</code> · <code>PostgreSQL</code> · <code>Firebase</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/ashmax77/vyroflix">VyroFlix</a></h3>
-      <p>Portfolio video-on-demand platform with a Next.js viewer and admin app, Spring Boot services, video encoding, session-aware playback, and HLS delivery.</p>
-      <sub><code>Next.js</code> · <code>Java 21</code> · <code>Spring Boot</code> · <code>HLS</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/ashmax77/whatsapp-agent-ochestrate">Pizza Hut WhatsApp AI Ordering Assistant</a></h3>
-      <p>Multi-agent, multilingual ordering assistant with hybrid RAG, voice-note transcription, deterministic pricing and order workflows, built for a fictional multi-branch Pizza Hut Sri Lanka demo.</p>
-      <sub><code>Python</code> · <code>FastAPI</code> · <code>Node.js</code> · <code>RAG</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/ashmax77/MoraNET">MoraNET</a></h3>
-      <p>Java 17 campus networking system with event-driven TCP chat, token-authorized file transfer, UDP LAN discovery and role-based access control, using Java NIO.</p>
-      <sub><code>Java 17</code> · <code>Java NIO</code> · <code>TCP/UDP</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Pasidu-Mihiranga/SwiftDrop/pull/38">SwiftDrop — tracking diagrams</a></h3>
-      <p>Contributed the M6 real-time tracking and system design diagram set, including tracking sequences, socket authorization, event processing, data model and deployment diagrams. <a href="https://github.com/Pasidu-Mihiranga/SwiftDrop/pull/38">PR #38 (merged)</a>.</p>
-      <sub><code>Open source</code> · <code>Mermaid</code> · <code>Documentation</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/ashmax77/student-performance-ml">Student Performance ML</a></h3>
-      <p>Beginner-friendly machine-learning project using the UCI Student Performance dataset to predict student academic risk.</p>
-      <sub><code>Python</code> · <code>scikit-learn</code> · <code>Jupyter</code></sub>
-    </td>
-  </tr>
-</table>
-
-<br />
-
 ## GitHub snapshot
 
 <div align="center">
 
-<!-- These cards fetch account data dynamically; the values refresh as GitHub activity changes. -->
-<img src="https://github-readme-stats.vercel.app/api?username=ashmax77&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&bg_color=00000000&title_color=2563EB&icon_color=06B6D4&text_color=6B7280" alt="Live GitHub statistics for ashmax77, including private contributions and all commits" height="165" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ashmax77&layout=compact&count_private=true&hide_border=true&bg_color=00000000&title_color=2563EB&text_color=6B7280&langs_count=6" alt="Live most-used programming languages for ashmax77" height="165" />
+<img src="https://github-readme-stats.vercel.app/api?username=ashmax77&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage&show_icons=true&include_all_commits=true&count_private=true&rank_icon=github&hide_border=true&border_radius=14&bg_color=0D1117&title_color=58A6FF&icon_color=06B6D4&text_color=C9D1D9&ring_color=2563EB&cache_seconds=1800" alt="Ashmax77's live GitHub statistics" />
 
-<img src="https://streak-stats.demolab.com?user=ashmax77&hide_border=true&background=00000000&ring=2563EB&fire=06B6D4&currStreakLabel=2563EB&sideLabels=6B7280&currStreakNum=6B7280&sideNums=6B7280&dates=9CA3AF" alt="Live GitHub contribution streak for ashmax77" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ashmax77&layout=compact&langs_count=8&hide_border=true&border_radius=14&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&cache_seconds=1800" alt="Ashmax77's most-used programming languages" />
+
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ashmax77&theme=github_dark" alt="Ashmax77's complete GitHub profile activity summary" />
+
+<img src="https://streak-stats.demolab.com?user=ashmax77&hide_border=true&border_radius=14&background=0D1117&ring=2563EB&fire=06B6D4&currStreakLabel=58A6FF&sideLabels=C9D1D9&currStreakNum=FFFFFF&sideNums=C9D1D9&dates=8B949E&exclude_days=Sun&cache_seconds=1800" alt="Ashmax77's live GitHub contribution streak" />
 
 </div>
 
