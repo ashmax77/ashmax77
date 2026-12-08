@@ -71,9 +71,9 @@ Third-year IT undergraduate at the **University of Moratuwa**. I build full-stac
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=ashmax77&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage&show_icons=true&include_all_commits=true&count_private=true&rank_icon=github&hide_border=true&border_radius=14&bg_color=0D1117&title_color=58A6FF&icon_color=06B6D4&text_color=C9D1D9&ring_color=2563EB&cache_seconds=1800" alt="Ashmax77's live GitHub statistics" />
+<img src="https://github-readme-stats.vercel.app/api?username=ashmax77&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage&show_icons=true&include_all_commits=true&count_private=true&rank_icon=github&hide_border=true&border_radius=14&bg_color=0D1117&title_color=58A6FF&icon_color=06B6D4&text_color=C9D1D9&ring_color=2563EB&cache_seconds=86400" alt="Ashmax77's live GitHub statistics" />
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ashmax77&layout=compact&langs_count=8&hide_border=true&border_radius=14&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&cache_seconds=1800" alt="Ashmax77's most-used programming languages" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ashmax77&layout=compact&langs_count=8&hide_border=true&border_radius=14&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9&cache_seconds=86400" alt="Ashmax77's most-used programming languages" />
 
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ashmax77&theme=github_dark" alt="Ashmax77's complete GitHub profile activity summary" />
 
