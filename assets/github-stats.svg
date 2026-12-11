@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="230" viewBox="0 0 620 230" role="img" aria-labelledby="title">
-<title id="title">GitHub statistics are being initialized</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="230" viewBox="0 0 620 230" role="img" aria-labelledby="title desc">
+<title id="title">GitHub statistics for Ashmax77</title>
+<desc id="desc">Stars, commits, pull requests, issues, repositories contributed to, and total contributions in the last year.</desc>
 <rect width="620" height="230" rx="12" fill="#161b22"/>
-<text x="30" y="45" fill="#f0f3f6" font-size="19" font-weight="700">GitHub Stats</text>
-<text x="30" y="100" fill="#c9d1d9" font-size="15">Stats will be populated by the first scheduled workflow run.</text>
-<text x="30" y="130" fill="#8b949e" font-size="13">Cards are refreshed daily from GitHub's own API.</text>
+<text x="30" y="39" fill="#f0f3f6" font-size="19" font-weight="700" text-anchor="start">Ashmax77&#x27;s GitHub Stats</text>
+<text x="30" y="81" fill="#aeb7c2" font-size="14" font-weight="600" text-anchor="start">Total stars earned</text><text x="265" y="81" fill="#c9d1d9" font-size="14" font-weight="700" text-anchor="start">1</text><text x="30" y="110" fill="#aeb7c2" font-size="14" font-weight="600" text-anchor="start">Commits (last 365 days)</text><text x="265" y="110" fill="#c9d1d9" font-size="14" font-weight="700" text-anchor="start">869</text><text x="30" y="139" fill="#aeb7c2" font-size="14" font-weight="600" text-anchor="start">Pull requests</text><text x="265" y="139" fill="#c9d1d9" font-size="14" font-weight="700" text-anchor="start">63</text><text x="30" y="168" fill="#aeb7c2" font-size="14" font-weight="600" text-anchor="start">Issues</text><text x="265" y="168" fill="#c9d1d9" font-size="14" font-weight="700" text-anchor="start">0</text><text x="30" y="197" fill="#aeb7c2" font-size="14" font-weight="600" text-anchor="start">Repositories contributed to</text><text x="265" y="197" fill="#c9d1d9" font-size="14" font-weight="700" text-anchor="start">9</text>
+<circle cx="515" cy="137" r="47" fill="none" stroke="#30363d" stroke-width="8"/>
+<circle cx="515" cy="137" r="47" fill="none" stroke="#58a6ff" stroke-width="8" stroke-dasharray="210 295" stroke-linecap="round" transform="rotate(-90 515 137)"/>
+<text x="515" y="135" fill="#f0f3f6" font-size="19" font-weight="700" text-anchor="middle">1,450</text>
+<text x="515" y="157" fill="#8b949e" font-size="11" font-weight="400" text-anchor="middle">contributions</text>
+<text x="515" y="202" fill="#8b949e" font-size="11" font-weight="400" text-anchor="middle">last 365 days</text>
 </svg>
