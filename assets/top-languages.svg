@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="230" viewBox="0 0 430 230" role="img" aria-labelledby="title">
+<title id="title">Most-used languages are being initialized</title>
+<rect width="430" height="230" rx="12" fill="#161b22"/>
+<text x="24" y="39" fill="#f0f3f6" font-size="19" font-weight="700">Most Used Languages</text>
+<text x="24" y="95" fill="#c9d1d9" font-size="14">Language stats will be populated by</text>
+<text x="24" y="119" fill="#c9d1d9" font-size="14">the first scheduled workflow run.</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="230" viewBox="0 0 620 230" role="img" aria-labelledby="title">
+<title id="title">GitHub statistics are being initialized</title>
+<rect width="620" height="230" rx="12" fill="#161b22"/>
+<text x="30" y="45" fill="#f0f3f6" font-size="19" font-weight="700">GitHub Stats</text>
+<text x="30" y="100" fill="#c9d1d9" font-size="15">Stats will be populated by the first scheduled workflow run.</text>
+<text x="30" y="130" fill="#8b949e" font-size="13">Cards are refreshed daily from GitHub's own API.</text>
+</svg>
