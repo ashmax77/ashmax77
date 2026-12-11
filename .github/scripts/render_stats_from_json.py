@@ -16,7 +16,8 @@ def stats_from_payload(payload: dict) -> dict:
     collection = profile["contributionsCollection"]
     stars = 0
     languages = {}
-    for repository in profile["repositories"]["nodes"]:
+    nodes = profile["repositories"]["nodes"]
+    for repository in nodes:
         permission = repository.get("viewerPermission")
         if permission in ("ADMIN", "MAINTAIN", None):
             stars += repository["stargazerCount"]
@@ -38,6 +39,7 @@ def stats_from_payload(payload: dict) -> dict:
         "repositories": collection["totalRepositoriesWithContributedCommits"],
         "contributions": collection["contributionCalendar"]["totalContributions"],
         "languages": languages,
+        "repo_samples": len(nodes),
     }
 
 
@@ -50,7 +52,7 @@ def main():
     print(
         f"Updated stats: {stats['contributions']} contributions, "
         f"{stats['commits']} commits (incl. private), {stats['repositories']} repos, "
-        f"{len(stats['languages'])} languages"
+        f"{len(stats['languages'])} languages across {stats['repo_samples']} repos"
     )
 
 
