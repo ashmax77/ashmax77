@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Generate self-contained GitHub profile stats cards from GitHub's GraphQL API."""
+"""Generate branded GitHub profile stats cards from the GitHub GraphQL API.
+
+Uses a total-scope approach:
+- Commits include public counted commits plus restricted (private) contributions
+- Languages aggregate owned, organization, and collaborator repos (public + private)
+"""
 
 import html
 import json
@@ -12,6 +17,17 @@ from pathlib import Path
 LOGIN = "ashmax77"
 API_URL = "https://api.github.com/graphql"
 OUTPUT_DIR = Path("assets")
+
+# Brand palette (matches capsule-render header)
+BG = "#0F172A"
+BG_PANEL = "#111827"
+BORDER = "#1E293B"
+TITLE = "#06B6D4"
+LABEL = "#94A3B8"
+VALUE = "#E2E8F0"
+ACCENT = "#2563EB"
+MUTED = "#64748B"
+RING_TRACK = "#1E3A5F"
 
 
 def graphql(query, variables):
@@ -46,15 +62,24 @@ query($login: String!, $from: DateTime!, $to: DateTime!, $cursor: String) {
     name
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
+      restrictedContributionsCount
       totalPullRequestContributions
       totalIssueContributions
-      totalRepositoryContributions
+      totalRepositoriesWithContributedCommits
       contributionCalendar { totalContributions }
     }
-    repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+    repositories(
+      first: 100
+      after: $cursor
+      ownerAffiliations: [OWNER, ORGANIZATION_MEMBER, COLLABORATOR]
+      isFork: false
+      orderBy: { field: UPDATED_AT, direction: DESC }
+    ) {
       nodes {
         stargazerCount
-        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+        isPrivate
+        viewerPermission
+        languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges { size node { name color } }
         }
       }
@@ -76,6 +101,7 @@ def fetch_stats():
     profile = None
     stars = 0
     languages = {}
+    seen = 0
 
     while True:
         profile = graphql(QUERY, variables)["user"]
@@ -83,7 +109,15 @@ def fetch_stats():
             raise RuntimeError(f"GitHub user {LOGIN} was not found")
         repositories = profile["repositories"]
         for repository in repositories["nodes"]:
-            stars += repository["stargazerCount"]
+            seen += 1
+            # Stars: only count once per owned-visible repo; GitHub cards traditionally
+            # use stars on repositories the user owns. Prefer ADMIN/MAINTAIN permission.
+            permission = repository.get("viewerPermission")
+            if permission in ("ADMIN", "MAINTAIN", "WRITE", "TRIAGE", "READ", None):
+                if permission in ("ADMIN", "MAINTAIN"):
+                    stars += repository["stargazerCount"]
+                elif permission is None:
+                    stars += repository["stargazerCount"]
             for edge in repository["languages"]["edges"]:
                 language = edge["node"]["name"]
                 current = languages.setdefault(
@@ -95,51 +129,69 @@ def fetch_stats():
             break
         variables["cursor"] = page["endCursor"]
 
+    collection = profile["contributionsCollection"]
+    public_commits = collection["totalCommitContributions"]
+    private_extra = collection.get("restrictedContributionsCount") or 0
     return {
         "name": profile["name"] or LOGIN,
         "stars": stars,
-        "commits": profile["contributionsCollection"]["totalCommitContributions"],
-        "pull_requests": profile["contributionsCollection"]["totalPullRequestContributions"],
-        "issues": profile["contributionsCollection"]["totalIssueContributions"],
-        "repositories": profile["contributionsCollection"]["totalRepositoryContributions"],
-        "contributions": profile["contributionsCollection"]["contributionCalendar"]["totalContributions"],
+        # Total approach: public counted commits + restricted (private) contributions
+        "commits": public_commits + private_extra,
+        "pull_requests": collection["totalPullRequestContributions"],
+        "issues": collection["totalIssueContributions"],
+        "repositories": collection["totalRepositoriesWithContributedCommits"],
+        "contributions": collection["contributionCalendar"]["totalContributions"],
         "languages": languages,
+        "repo_samples": seen,
     }
 
 
-def text(x, y, value, *, size=14, fill="#c9d1d9", weight="400", anchor="start"):
+def text(x, y, value, *, size=14, fill=VALUE, weight="400", anchor="start"):
     return (
         f'<text x="{x}" y="{y}" fill="{fill}" font-size="{size}" '
-        f'font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(value))}</text>'
+        f'font-family="Segoe UI, Ubuntu, Sans-Serif" font-weight="{weight}" '
+        f'text-anchor="{anchor}">{html.escape(str(value))}</text>'
     )
 
 
 def stats_svg(stats):
     metrics = [
         ("Total stars earned", stats["stars"]),
-        ("Commits (last 365 days)", stats["commits"]),
+        ("Commits (incl. private)", stats["commits"]),
         ("Pull requests", stats["pull_requests"]),
         ("Issues", stats["issues"]),
-        ("Repositories contributed to", stats["repositories"]),
+        ("Repos contributed to", stats["repositories"]),
     ]
     rows = []
     for index, (label, value) in enumerate(metrics):
-        y = 81 + index * 29
-        rows.append(text(30, y, label, size=14, fill="#aeb7c2", weight="600"))
-        rows.append(text(265, y, f"{value:,}", size=14, weight="700"))
+        y = 78 + index * 28
+        rows.append(text(28, y, label, size=13, fill=LABEL, weight="600"))
+        rows.append(text(290, y, f"{value:,}", size=13, fill=VALUE, weight="700"))
 
     contribution_count = f"{stats['contributions']:,}"
+    circumference = 2 * 3.14159 * 46
+    ratio = min(stats["contributions"] / 2000, 1.0)
+    dash = f"{circumference * ratio:.1f} {circumference:.1f}"
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="620" height="230" viewBox="0 0 620 230" role="img" aria-labelledby="title desc">
 <title id="title">GitHub statistics for {html.escape(stats['name'])}</title>
-<desc id="desc">Stars, commits, pull requests, issues, repositories contributed to, and total contributions in the last year.</desc>
-<rect width="620" height="230" rx="12" fill="#161b22"/>
-{ text(30, 39, f"{stats['name']}'s GitHub Stats", size=19, fill="#f0f3f6", weight="700") }
+<desc id="desc">Total stars, commits including private activity, pull requests, issues, repositories contributed to, and contribution calendar total for the last year.</desc>
+<defs>
+  <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="{BG}"/>
+    <stop offset="100%" stop-color="{BG_PANEL}"/>
+  </linearGradient>
+</defs>
+<rect width="620" height="230" rx="14" fill="url(#cardGrad)" stroke="{BORDER}" stroke-width="1"/>
+<rect x="0" y="0" width="6" height="230" rx="3" fill="{ACCENT}"/>
+{ text(28, 36, f"{stats['name']}'s GitHub Stats", size=18, fill=TITLE, weight="700") }
+{ text(28, 54, "Total · public + private + organization", size=11, fill=MUTED, weight="500") }
 { ''.join(rows) }
-<circle cx="515" cy="137" r="47" fill="none" stroke="#30363d" stroke-width="8"/>
-<circle cx="515" cy="137" r="47" fill="none" stroke="#58a6ff" stroke-width="8" stroke-dasharray="210 295" stroke-linecap="round" transform="rotate(-90 515 137)"/>
-{ text(515, 135, contribution_count, size=19, fill="#f0f3f6", weight="700", anchor="middle") }
-{ text(515, 157, "contributions", size=11, fill="#8b949e", anchor="middle") }
-{ text(515, 202, "last 365 days", size=11, fill="#8b949e", anchor="middle") }
+<circle cx="510" cy="128" r="46" fill="none" stroke="{RING_TRACK}" stroke-width="9"/>
+<circle cx="510" cy="128" r="46" fill="none" stroke="{ACCENT}" stroke-width="9" stroke-dasharray="{dash}" stroke-linecap="round" transform="rotate(-90 510 128)"/>
+{ text(510, 124, contribution_count, size=20, fill=VALUE, weight="700", anchor="middle") }
+{ text(510, 146, "contributions", size=11, fill=LABEL, anchor="middle") }
+{ text(510, 198, "last 365 days", size=11, fill=MUTED, anchor="middle") }
 </svg>
 '''
 
@@ -147,38 +199,51 @@ def stats_svg(stats):
 def language_svg(language_data):
     sorted_languages = sorted(language_data.items(), key=lambda item: item[1]["size"], reverse=True)
     if not sorted_languages:
-        sorted_languages = [("No public language data", {"size": 1, "color": "#8b949e"})]
+        sorted_languages = [("No language data", {"size": 1, "color": MUTED})]
     top = sorted_languages[:7]
     remainder = sum(item[1]["size"] for item in sorted_languages[7:])
     if remainder:
-        top.append(("Other", {"size": remainder, "color": "#8b949e"}))
-    total = sum(item[1]["size"] for item in top)
+        top.append(("Other", {"size": remainder, "color": MUTED}))
+    total = sum(item[1]["size"] for item in top) or 1
 
-    bar_x, bar_y, bar_width = 24, 66, 382
+    bar_x, bar_y, bar_width = 24, 72, 382
     segments = []
     x = bar_x
     for name, info in top:
         width = bar_width * info["size"] / total
-        segments.append(f'<rect x="{x:.2f}" y="{bar_y}" width="{width:.2f}" height="10" fill="{html.escape(info["color"], quote=True)}"/>')
+        segments.append(
+            f'<rect x="{x:.2f}" y="{bar_y}" width="{width:.2f}" height="10" '
+            f'fill="{html.escape(info["color"], quote=True)}"/>'
+        )
         x += width
 
     legend = []
     for index, (name, info) in enumerate(top):
         col = index % 2
         row = index // 2
-        x = 25 + col * 198
-        y = 111 + row * 28
+        lx = 25 + col * 198
+        y = 118 + row * 26
         percent = info["size"] * 100 / total
         label = name if len(name) <= 16 else name[:15] + "…"
-        legend.append(f'<circle cx="{x}" cy="{y - 4}" r="5" fill="{html.escape(info["color"], quote=True)}"/>')
-        legend.append(text(x + 13, y, f"{label} {percent:.1f}%", size=11, fill="#aeb7c2"))
+        legend.append(
+            f'<circle cx="{lx}" cy="{y - 4}" r="5" fill="{html.escape(info["color"], quote=True)}"/>'
+        )
+        legend.append(text(lx + 13, y, f"{label} {percent:.1f}%", size=11, fill=LABEL))
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="430" height="230" viewBox="0 0 430 230" role="img" aria-labelledby="title desc">
 <title id="title">Most-used programming languages for {LOGIN}</title>
-<desc id="desc">Language distribution across public repositories.</desc>
-<rect width="430" height="230" rx="12" fill="#161b22"/>
-{ text(24, 39, "Most Used Languages", size=19, fill="#f0f3f6", weight="700") }
-<clipPath id="bar"><rect x="24" y="66" width="382" height="10" rx="5"/></clipPath>
+<desc id="desc">Language distribution across owned, organization, and collaborator repositories (public and private).</desc>
+<defs>
+  <linearGradient id="langGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="{BG}"/>
+    <stop offset="100%" stop-color="{BG_PANEL}"/>
+  </linearGradient>
+</defs>
+<rect width="430" height="230" rx="14" fill="url(#langGrad)" stroke="{BORDER}" stroke-width="1"/>
+<rect x="0" y="0" width="6" height="230" rx="3" fill="{TITLE}"/>
+{ text(24, 36, "Most Used Languages", size=18, fill=TITLE, weight="700") }
+{ text(24, 54, "Total · owned + org + collaborator", size=11, fill=MUTED, weight="500") }
+<clipPath id="bar"><rect x="24" y="72" width="382" height="10" rx="5"/></clipPath>
 <g clip-path="url(#bar)">{''.join(segments)}</g>
 { ''.join(legend) }
 </svg>
@@ -190,6 +255,11 @@ def main():
     OUTPUT_DIR.mkdir(exist_ok=True)
     (OUTPUT_DIR / "github-stats.svg").write_text(stats_svg(stats), encoding="utf-8")
     (OUTPUT_DIR / "top-languages.svg").write_text(language_svg(stats["languages"]), encoding="utf-8")
+    print(
+        f"Updated stats: {stats['contributions']} contributions, "
+        f"{stats['commits']} commits (incl. private), {stats['repositories']} repos, "
+        f"{len(stats['languages'])} languages across {stats['repo_samples']} repos"
+    )
 
 
 if __name__ == "__main__":

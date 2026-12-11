@@ -21,7 +21,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Generate stats cards
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Prefer a classic PAT with `repo` scope (repo secret PROFILE_STATS_TOKEN)
+          # so private + organization contributions stay accurate. Falls back to
+          # the default workflow token when that secret is not set.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/generate_stats.py
       - name: Commit updated cards
         run: |

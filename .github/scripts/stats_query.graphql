@@ -1,0 +1,30 @@
+query($login: String!, $from: DateTime!, $to: DateTime!, $cursor: String) {
+  user(login: $login) {
+    name
+    contributionsCollection(from: $from, to: $to) {
+      totalCommitContributions
+      restrictedContributionsCount
+      totalPullRequestContributions
+      totalIssueContributions
+      totalRepositoriesWithContributedCommits
+      contributionCalendar { totalContributions }
+    }
+    repositories(
+      first: 100
+      after: $cursor
+      ownerAffiliations: [OWNER, ORGANIZATION_MEMBER, COLLABORATOR]
+      isFork: false
+      orderBy: { field: UPDATED_AT, direction: DESC }
+    ) {
+      nodes {
+        stargazerCount
+        isPrivate
+        viewerPermission
+        languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+          edges { size node { name color } }
+        }
+      }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+}
