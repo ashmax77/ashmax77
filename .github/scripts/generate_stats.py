@@ -110,14 +110,10 @@ def fetch_stats():
         repositories = profile["repositories"]
         for repository in repositories["nodes"]:
             seen += 1
-            # Stars: only count once per owned-visible repo; GitHub cards traditionally
-            # use stars on repositories the user owns. Prefer ADMIN/MAINTAIN permission.
+            # Stars: count repos the viewer administers/maintains (owned-style access).
             permission = repository.get("viewerPermission")
-            if permission in ("ADMIN", "MAINTAIN", "WRITE", "TRIAGE", "READ", None):
-                if permission in ("ADMIN", "MAINTAIN"):
-                    stars += repository["stargazerCount"]
-                elif permission is None:
-                    stars += repository["stargazerCount"]
+            if permission in ("ADMIN", "MAINTAIN", None):
+                stars += repository["stargazerCount"]
             for edge in repository["languages"]["edges"]:
                 language = edge["node"]["name"]
                 current = languages.setdefault(
