@@ -8,7 +8,7 @@
 ║    ███████║███████╗███████║██╔████╔██║███████║ ╚███╔╝        ║
 ║    ██╔══██║╚════██║██╔══██║██║╚██╔╝██║██╔══██║ ██╔██╗        ║
 ║    ██║  ██║███████║██║  ██║██║ ╚═╝ ██║██║  ██║██╔╝ ██╗       ║
-║    ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝       ║
+║    ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝       ║
 ║                                                              ║
 ║              ashmax77  ·  builder@moratuwa                   ║
 ╚══════════════════════════════════════════════════════════════╝
@@ -18,7 +18,6 @@
 
 <br />
 
-[![Portfolio](https://img.shields.io/badge/portfolio-06B6D4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ashmax77.github.io/personal-portfolio/)
 [![LinkedIn](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ashen-imalsha-46595a266/)
 [![Email](https://img.shields.io/badge/email-1F2937?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:ashenimalsha7@gmail.com)
 [![GitHub](https://img.shields.io/badge/github-ashmax77-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ashmax77)
@@ -93,7 +92,6 @@ Down to talk software engineering, open source, or internships.
 
 <div align="center">
 
-`portfolio` → [ashmax77.github.io/personal-portfolio](https://ashmax77.github.io/personal-portfolio/)  
 `linkedin` → [ashen-imalsha](https://www.linkedin.com/in/ashen-imalsha-46595a266/)  
 `mailto` → [ashenimalsha7@gmail.com](mailto:ashenimalsha7@gmail.com)  
 `gh` → [ashmax77](https://github.com/ashmax77)
