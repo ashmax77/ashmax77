@@ -20,6 +20,7 @@
 
 [![LinkedIn](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ashen-imalsha-46595a266/)
 [![Email](https://img.shields.io/badge/email-1F2937?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:ashenimalsha7@gmail.com)
+[![Portfolio](https://img.shields.io/badge/portfolio-06B6D4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ashmax77.github.io/personal-portfolio/)
 [![GitHub](https://img.shields.io/badge/github-ashmax77-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ashmax77)
 
 </div>
